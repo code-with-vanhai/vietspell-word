@@ -1,0 +1,29 @@
+# VietSpell v6 — biên soạn độc lập, CC0 1.0 Universal
+# sai<TAB>đúng<TAB>ghi chú; cột đúng rỗng chỉ nhắc nghĩa.
+# Cột tùy chọn: !L:tiếng,tiếng và !R:tiếng,tiếng loại trừ tiếng liền kề, không bắc qua dấu câu.
+sát nhập	sáp nhập	Dùng “sáp nhập” khi gộp các tổ chức hoặc đơn vị hành chính.	!L:giám,tự,trinh,cảnh,khảo,kiểm,quan,thanh,thị,ám,truy	!R:làn
+thăm quan	tham quan	Dùng “tham quan” khi đến xem, tìm hiểu một địa điểm.	!R:chức,tòa,toà,lại,viên,khách
+suất phát	xuất phát	Dùng “xuất phát” để nói về việc khởi hành hoặc bắt đầu từ một điểm.	!L:công,tần,hiệu,năng,lãi,tỉ,tỷ,xác
+sử trí	xử trí	“Xử trí” là ứng phó, giải quyết một tình huống.	!L:lịch
+sắc xuất	xác suất	“Xác suất” là mức khả năng xảy ra của một biến cố.	!L:màu	!R:hiện
+xác xuất	xác suất	“Suất” trong “xác suất” chỉ tỉ lệ; không viết “xuất”.	!L:chính
+xuất ăn	suất ăn	“Suất” là phần đã định cho mỗi người, như “một suất ăn”.	!L:sản,đề
+chín mùi	chín muồi	“Chín muồi” chỉ đã đạt độ chín hoặc đã đủ điều kiện để thực hiện.	!R:vị,hương,thơm,khác
+dư giả	dư dả	Dùng “dư dả” để nói về mức sống đủ dùng và còn thừa.	!L:số	!R:định
+tựu chung	tựu trung	Dùng “tựu trung” khi quy nhiều ý về một điểm chính.	!L:thành
+cọ sát	cọ xát	Viết “cọ xát” khi nói về va chạm hoặc tích lũy kinh nghiệm.	!L:cây,xe
+sáng lạng	xán lạn	“Xán lạn” chỉ sự rực rỡ, tươi sáng, thường nói về tương lai.	!L:buổi,sớm	!R:lách
+sơ xuất	sơ suất	“Sơ suất” là thiếu cẩn thận dẫn tới sai sót.	!L:hồ
+sử phạt	xử phạt	Dùng “xử phạt” khi áp dụng hình thức phạt với hành vi vi phạm.	!L:lịch
+thời cơ chính mùi	thời cơ chín muồi	Dùng “chín muồi” khi điều kiện đã sẵn sàng để thực hiện một việc.
+đơn bãi lại	đơn bãi nại	“Bãi nại” chỉ việc rút yêu cầu, khiếu nại hoặc tố cáo đã đưa ra.
+vô hình chung	vô hình trung	Dùng “vô hình trung” khi một việc gây ra hệ quả ngoài chủ ý.
+yếu điểm		“Yếu điểm” nghĩa gốc là điểm quan trọng; nếu ý là nhược điểm, cân nhắc dùng “điểm yếu”.
+cứu cánh		“Cứu cánh” nghĩa gốc là mục đích cuối cùng; cân nhắc “phao cứu sinh” nếu ý là thứ giúp thoát nguy.
+bàng quang		“Bàng quang” là cơ quan chứa nước tiểu; nếu ý là thờ ơ, đứng ngoài cuộc, dùng “bàng quan”.	!L:sỏi,viêm,u,ung,thư,bệnh,soi,âm,cơ,thành,cổ,túi,đặt,mổ,phẫu,thuật,khám,ống,thông,chụp,đau,giãn,vỡ,teo,chứng,thương,mạc,lý,năng,lấn	!R:tiết,niệu,thận,tăng,đầy,chứa,co,căng,nằm
+phong phanh		“Phong phanh” có thể chỉ nghe tin chưa rõ hoặc mặc quá mỏng; đọc lại để tránh mơ hồ.
+khuynh loát		“Khuynh loát” là lấn át bằng thế lực; không đồng nghĩa với “khuynh đảo”.
+chắp bút		Trong văn bản chuẩn hóa, cân nhắc “chấp bút” khi muốn nói đứng ra viết bản thảo.
+bạc mạng		Chỉ phận hẩm hiu (bạc mệnh); nếu ý là liều lĩnh, từ phù hợp là “bạt mạng”.
+trí mạng		Nếu muốn nói đòn có thể gây chết người, cân nhắc viết “chí mạng”.
+đường đột		“Đường đột” có sắc thái bất ngờ, thiếu báo trước hoặc thiếu ý tứ, không chỉ là “đột ngột”.

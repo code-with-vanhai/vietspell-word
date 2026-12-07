@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Bundle Name="VietSpell" Manufacturer="VietSpell" Version="1.0.5.0" Compressed="yes"
+          UpgradeCode="90AE255E-6FAA-477C-93FD-96C93BF1BF53">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl="" />
+    </BootstrapperApplication>
+    <!-- Native AMD64 (0x8664), workstation only. Reject ARM64 even when running under emulation. -->
+    <bal:Condition Condition="VersionNT64 &gt;= v10.0 AND NativeMachine = 34404 AND NTProductType = 1"
+                   Message="VietSpell requires Windows 10 or 11 on an x64 (AMD64) PC. Windows x86, ARM64, and Windows Server are not supported." />
+
+    <util:RegistrySearch Id="FindNet48" Variable="NetRelease" Root="HKLM" Bitness="always32"
+                         Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Value="Release" />
+    <util:RegistrySearch Id="FindVstoRedist32" Variable="VstoRedist32" Root="HKLM" Bitness="always32"
+                         Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4R" Value="Version" />
+    <util:RegistrySearch Id="FindVstoRedist64" Variable="VstoRedist64" Root="HKLM" Bitness="always64" Condition="VersionNT64"
+                         Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4R" Value="Version" />
+    <util:RegistrySearch Id="FindVstoOffice32" Variable="VstoOffice32" Root="HKLM" Bitness="always32"
+                         Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4" Value="Version" />
+    <util:RegistrySearch Id="FindVstoOffice64" Variable="VstoOffice64" Root="HKLM" Bitness="always64" Condition="VersionNT64"
+                         Key="SOFTWARE\Microsoft\VSTO Runtime Setup\v4" Value="Version" />
+
+    <Chain>
+      <ExePackage Id="NetFramework48" SourceFile="ndp48-x86-x64-allos-enu.exe" Compressed="yes"
+                  DetectCondition="NetRelease &gt;= 528040" PerMachine="yes" Permanent="yes" Vital="yes" Cache="remove"
+                  InstallArguments='/norestart /log "[WixBundleLog_NetFramework48].html"'>
+        <ExitCode Value="0" Behavior="success" />
+        <!-- Pause the chain if the next installer would see a pending .NET restart. -->
+        <ExitCode Value="3010" Behavior="forceReboot" />
+        <ExitCode Value="1641" Behavior="forceReboot" />
+        <ExitCode Behavior="error" />
+      </ExePackage>
+      <ExePackage Id="VstoRuntime" SourceFile="vstor_redist.exe" Compressed="yes"
+                  DetectCondition="VstoRedist32 &gt;= v10.0.30319 OR VstoRedist64 &gt;= v10.0.30319 OR VstoOffice32 &gt;= v10.0.21022 OR VstoOffice64 &gt;= v10.0.21022"
+                  PerMachine="yes" Permanent="yes" Vital="yes" Cache="remove" InstallArguments="/norestart">
+        <ExitCode Value="0" Behavior="success" />
+        <ExitCode Value="3010" Behavior="scheduleReboot" />
+        <ExitCode Value="1641" Behavior="forceReboot" />
+        <ExitCode Behavior="error" />
+      </ExePackage>
+      <MsiPackage Id="VietSpell" SourceFile="VietSpell-Phase2.msi" Compressed="yes" Vital="yes" Visible="no" />
+    </Chain>
+  </Bundle>
+</Wix>

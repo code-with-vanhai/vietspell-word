@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <?define WordAddInKey = "Software\Microsoft\Office\Word\Addins\VietSpell.Word" ?>
+  <Package Name="VietSpell Add-in" Manufacturer="VietSpell" Version="1.0.5" Scope="perMachine"
+           ProductCode="E8B485F7-9416-4B4E-A26A-E1C234E4EB7B" UpgradeCode="B6263B6A-1E0A-471F-9038-23AAE88195E0">
+    <MediaTemplate EmbedCab="yes" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of VietSpell is installed." Schedule="afterInstallInitialize" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="VietSpell.Word">
+        <Component Id="DeploymentManifestFile" Bitness="always64">
+          <File Id="DeploymentManifest" Source="VietSpell.Probe.vsto" KeyPath="yes" />
+        </Component>
+        <Component Id="ApplicationManifestFile" Bitness="always64">
+          <File Source="VietSpell.Probe.dll.manifest" KeyPath="yes" />
+        </Component>
+        <Component Id="AddInAssembly" Bitness="always64">
+          <File Source="VietSpell.Probe.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="UtilitiesAssembly" Bitness="always64">
+          <File Source="Microsoft.Office.Tools.Common.v4.0.Utilities.dll" KeyPath="yes" />
+        </Component>
+        <Component Id="LexiconIndexFile" Bitness="always64">
+          <File Source="lexicon-vi.bin" KeyPath="yes" />
+        </Component>
+        <Component Id="NgramModelFile" Bitness="always64">
+          <File Source="ngram-vi.bin" KeyPath="yes" />
+        </Component>
+        <Component Id="LicenseFile" Bitness="always64">
+          <File Source="LICENSE" KeyPath="yes" />
+        </Component>
+        <Component Id="DataLicensesFile" Bitness="always64">
+          <File Source="DATA-LICENSES.md" KeyPath="yes" />
+        </Component>
+        <Component Id="NoticeFile" Bitness="always64">
+          <File Source="NOTICE" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <!-- Registry-only components use TARGETDIR, independent of the file directory bitness. -->
+    <Component Id="WordRegistry32" Directory="TARGETDIR" Bitness="always32" Guid="0F7E9F27-D3E8-4281-B906-E6EE1D4B3D43">
+      <RegistryKey Root="HKLM" Key="$(var.WordAddInKey)">
+        <RegistryValue Id="Manifest32" Name="Manifest" Type="string" Value="file:///[#DeploymentManifest]|vstolocal" KeyPath="yes" />
+        <RegistryValue Id="FriendlyName32" Name="FriendlyName" Type="string" Value="VietSpell" />
+        <RegistryValue Id="Description32" Name="Description" Type="string" Value="VietSpell offline Vietnamese spelling and context add-in for Word" />
+        <RegistryValue Id="LoadBehavior32" Name="LoadBehavior" Type="integer" Value="3" />
+      </RegistryKey>
+    </Component>
+    <Component Id="WordRegistry64" Directory="TARGETDIR" Bitness="always64" Guid="988463D0-5298-4B38-8779-57B4814522D4">
+      <RegistryKey Root="HKLM" Key="$(var.WordAddInKey)">
+        <RegistryValue Id="Manifest64" Name="Manifest" Type="string" Value="file:///[#DeploymentManifest]|vstolocal" KeyPath="yes" />
+        <RegistryValue Id="FriendlyName64" Name="FriendlyName" Type="string" Value="VietSpell" />
+        <RegistryValue Id="Description64" Name="Description" Type="string" Value="VietSpell offline Vietnamese spelling and context add-in for Word" />
+        <RegistryValue Id="LoadBehavior64" Name="LoadBehavior" Type="integer" Value="3" />
+      </RegistryKey>
+    </Component>
+    <Feature Id="VietSpell" Title="VietSpell">
+      <ComponentRef Id="DeploymentManifestFile" />
+      <ComponentRef Id="ApplicationManifestFile" />
+      <ComponentRef Id="AddInAssembly" />
+      <ComponentRef Id="UtilitiesAssembly" />
+      <ComponentRef Id="LexiconIndexFile" />
+      <ComponentRef Id="NgramModelFile" />
+      <ComponentRef Id="LicenseFile" />
+      <ComponentRef Id="DataLicensesFile" />
+      <ComponentRef Id="NoticeFile" />
+      <ComponentRef Id="WordRegistry32" />
+      <ComponentRef Id="WordRegistry64" />
+    </Feature>
+  </Package>
+</Wix>

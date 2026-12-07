@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: CC0-1.0
+# VietSpell v3, original exact pairs and opt-in repeated-character typing rules.
+báo cáoo	báo cáo
+báo cấo	báo cáo
+bàn giaoo	bàn giao
+bổ xung	bổ sung
+chẩn đoáng	chẩn đoán
+chính tã	chính tả
+chính tảa	chính tả
+chuyển khoãng	chuyển khoản
+dử liệu	dữ liệu
+dữ liêu	dữ liệu
+đánh gía	đánh giá
+đánh giấ	đánh giá
+ghi chépz	ghi chép
+hoàn thàh	hoàn thành
+kết quã	kết quả
+kiểm chra	kiểm tra
+kiễm định	kiểm định
+kiễm tra	kiểm tra
+nghiêm chọng	nghiêm trọng
+phân tich	phân tích
+sắp sếp	sắp xếp
+sử dụn	sử dụng
+sữ dụng	sử dụng
+tài liêu	tài liệu
+tài liẹu	tài liệu
+thí ngiệm	thí nghiệm
+thốg kê	thống kê
+thồng kê	thống kê
+thông tìn	thông tin
+thông tinn	thông tin
+thữ nghiệm	thử nghiệm
+trình bàyy	trình bày
+văn bãn	văn bản
+xác nhậnn	xác nhận
+xắp xếp	sắp xếp
+xuất xắc	xuất sắc
+xữ lí	xử lí
+xữ lý	xử lý
+
+# Confusions and editing slips in common prose. Do not add valid usages requiring intent.
+an toàng	an toàn
+bái bỏ	bác bỏ
+bảo đãm	bảo đảm
+bảo tàngg	bảo tàng
+bất thườn	bất thường
+biểu mẩu	biểu mẫu
+cẩn thậnn	cẩn thận
+chẳn đoán	chẩn đoán
+chau chuốt	trau chuốt
+chỉnh chu	chỉn chu
+chuẩn bịi	chuẩn bị
+chuẩn đoán	chẩn đoán
+chứng tõ	chứng tỏ
+cơ bãn	cơ bản
+diển đạt	diễn đạt
+dự kiếng	dự kiến
+đièu kiện	điều kiện
+đièu kiên	điều kiện
+điều kiệnn	điều kiện
+định kìy	định kì
+đối chíu	đối chiếu
+giãi thích	giải thích
+giao nhậnn	giao nhận
+ghi nhậnn	ghi nhận
+hiễu biết	hiểu biết
+hoàng tấc	hoàn tất
+hổ trợ	hỗ trợ
+in ấnn	in ấn
+kiễm kê	kiểm kê
+kỷ cươn	kỷ cương
+lãng mạng	lãng mạn
+lắng ngheh	lắng nghe
+lưu trử	lưu trữ
+mục tiêuu	mục tiêu
+ngãn chặn	ngăn chặn
+nghiệm thuu	nghiệm thu
+nguyên tắt	nguyên tắc
+nhắc nhởr	nhắc nhở
+nội dungg	nội dung
+phân loạii	phân loại
+phãn hồi	phản hồi
+phương ánn	phương án
+quy địh	quy định
+quy trìn	quy trình
+rỏ ràng	rõ ràng
+rõ ràn	rõ ràng
+sẳn sàng	sẵn sàng
+số liệuu	số liệu
+suất hiện	xuất hiện
+sử lí	xử lí
+sử lý	xử lý
+thẩm quyềnn	thẩm quyền
+thiếtt kế	thiết kế
+thoã thuận	thỏa thuận
+thông báoo	thông báo
+thống nhấtt	thống nhất
+tiến độo	tiến độ
+tổng hơpp	tổng hợp
+trách nhiệmm	trách nhiệm
+trắc trỡ	trắc trở
+trao đỗi	trao đổi
+trục trặcg	trục trặc
+vấn đềe	vấn đề
+xúc tích	súc tích
+yêu cầuu	yêu cầu
+
+# When the first token agrees, only mark/suggest the repeated second token.
+@repeat-last	triển khai
+@repeat-last	đề xuất
+@repeat-last	tiếp thu
+@repeat-last	thực thi
+@repeat-last	công bố
+@repeat-last	chuyển giao
+@repeat-last	phối hợp

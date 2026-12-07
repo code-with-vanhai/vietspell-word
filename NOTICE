@@ -1,0 +1,36 @@
+VietSpell Word
+
+The code is MIT (see LICENSE). VietnameseRules.tsv and JournalismRules.tsv are
+independently authored and dedicated to the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+1. lexicon-vi.bin (when present)
+An adaptation of Vietnamese Wiktionary by its contributors (Wikimedia), via
+the Kaikki extraction produced with Wiktextract.
+Vietnamese Wiktionary: https://vi.wiktionary.org/
+Entry attribution: consult the individual entry histories on Vietnamese Wiktionary.
+Terms: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content
+Extraction: https://kaikki.org/viwiktionary/raw-wiktextract-data.jsonl.gz
+Wikimedia dump: 2026-10-02; Kaikki extraction: 2026-11-03.
+SHA-256: 1f0abd21982660b5fc2eff5eb3fbacbed2d9fe8f476af794dbed0d927ffb8187
+Adaptation: filtered headwords, normalized spellings, deduplicated, sorted and
+encoded as binary syllable and compound indexes (VSLX v1). No LibreOffice data included.
+Adaptation license: CC BY-SA 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+2. ngram-vi.bin (when present)
+An adaptation of Vietnamese Wikipedia by its contributors (Wikimedia Foundation).
+Vietnamese Wikipedia: https://vi.wikipedia.org/
+Article attribution: consult the individual article histories on Vietnamese Wikipedia.
+Terms: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content
+Dump URL: https://dumps.wikimedia.org/viwiki/20261201/viwiki-20261201-pages-articles1.xml-p1p832082.bz2
+Wikimedia dump: 2026-12-01 (pages p1p832082).
+SHA-1: b8040175c414cadd9710003925ae054909b85ccb
+Adaptation: stripped wikitext markup, tokenized prose clauses into the pinned
+lexicon-vi.bin canonical ID space, computed pruned and quantized unigram, bigram,
+and trigram statistics, and serialized as Deflate-compressed VSNG v1. No LibreOffice
+or commercial news corpus data included.
+Adaptation license: CC BY-SA 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+See DATA-LICENSES.md for the code/data distinction and redistribution details.

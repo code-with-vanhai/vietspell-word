@@ -1,0 +1,123 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <ProjectTypeGuids>{BAA0C2D2-18E2-41B9-852F-F413020CAA33};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <ProjectGuid>{7035FBAB-FBBC-431B-ADEF-FFF755CB0148}</ProjectGuid>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputType>Library</OutputType>
+    <AssemblyName>VietSpell.Probe</AssemblyName>
+    <RootNamespace>VietSpell.Probe</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <OfficeApplication>Word</OfficeApplication>
+    <FriendlyName>VietSpell — bản thử</FriendlyName>
+    <OfficeApplicationDescription>Điều hướng lỗi trên tài liệu tổng hợp.</OfficeApplicationDescription>
+    <DefineConstants>VSTO40;TRACE</DefineConstants>
+    <NoStandardLibraries>false</NoStandardLibraries>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LoadBehavior>3</LoadBehavior>
+    <ApplicationVersion>1.0.0.0</ApplicationVersion>
+    <SignManifests>true</SignManifests>
+    <UpdateEnabled>false</UpdateEnabled>
+    <BootstrapperEnabled>false</BootstrapperEnabled>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Accessibility" />
+    <Reference Include="stdole"><Private>False</Private></Reference>
+    <Reference Include="Microsoft.Office.Tools.v4.0.Framework"><Private>False</Private></Reference>
+    <Reference Include="Microsoft.VisualStudio.Tools.Applications.Runtime"><Private>False</Private></Reference>
+    <Reference Include="Microsoft.Office.Tools"><Private>False</Private></Reference>
+    <Reference Include="Microsoft.Office.Tools.Common"><Private>False</Private></Reference>
+    <Reference Include="Microsoft.Office.Tools.Word"><Private>False</Private></Reference>
+    <Reference Include="Microsoft.Office.Tools.Common.v4.0.Utilities"><Private>True</Private></Reference>
+    <Reference Include="Office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"><EmbedInteropTypes>true</EmbedInteropTypes><Private>False</Private></Reference>
+    <Reference Include="Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"><EmbedInteropTypes>true</EmbedInteropTypes><Private>False</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ThisAddIn.cs" />
+    <Compile Include="ComIdentity.cs" />
+    <Compile Include="ThisAddIn.Designer.cs"><DependentUpon>ThisAddIn.Designer.xml</DependentUpon></Compile>
+    <Compile Include="ProbeRibbon.cs" />
+    <Compile Include="StitchChrome.cs" />
+    <Compile Include="UserRulesDialog.cs" />
+    <Compile Include="WindowResults.cs" />
+    <Compile Include="SpellingResults.cs" />
+    <Compile Include="Issue.cs" />
+    <Compile Include="IssueSnippet.cs" />
+    <Compile Include="VietnameseRules.cs" />
+    <Compile Include="EditorialRules.cs" />
+    <Compile Include="UserRulesStore.cs" />
+    <Compile Include="VietnameseSyllable.cs" />
+    <Compile Include="VietnameseLexicon.cs" />
+    <Compile Include="VietnameseNgram.cs" />
+    <Compile Include="OovCompound.cs" />
+    <Compile Include="RealWordContext.cs" />
+    <Compile Include="DocumentIgnoredWords.cs" />
+    <Content Include="data\lexicon-vi.bin" Condition="Exists('data\lexicon-vi.bin')">
+      <Link>lexicon-vi.bin</Link>
+      <TargetPath>lexicon-vi.bin</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="data\ngram-vi.bin" Condition="Exists('data\ngram-vi.bin')">
+      <Link>ngram-vi.bin</Link>
+      <TargetPath>ngram-vi.bin</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="LICENSE;DATA-LICENSES.md;NOTICE"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <EmbeddedResource Include="data\VietnameseRules.tsv"><LogicalName>VietSpell.VietnameseRules.tsv</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="data\JournalismRules.tsv"><LogicalName>VietSpell.JournalismRules.tsv</LogicalName></EmbeddedResource>
+    <Compile Include="WarningPulse.cs" />
+    <None Include="ThisAddIn.Designer.xml"><DependentUpon>ThisAddIn.cs</DependentUpon></None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <VstoOfficeTargets>$(VSToolsPath)\OfficeTools\Microsoft.VisualStudio.Tools.Office.targets</VstoOfficeTargets>
+  </PropertyGroup>
+  <Import Project="$(VstoOfficeTargets)" Condition="Exists('$(VstoOfficeTargets)')" />
+  <!-- Do not auto-register HKCU\...\VietSpell.Probe on Release builds (packaged into HKLM\...\VietSpell.Word),
+       preventing duplicate VietSpell Ribbon tabs on dev/packaging machines. Pass /p:RegisterAddIn=true to override. -->
+  <PropertyGroup>
+    <RegisterAddIn Condition="'$(RegisterAddIn)' == '' And '$(Configuration)' == 'Release'">false</RegisterAddIn>
+    <RegisterAddIn Condition="'$(RegisterAddIn)' == ''">true</RegisterAddIn>
+  </PropertyGroup>
+  <Target Name="RegisterOfficeAddin" Condition="'$(VSTO_ProjectType)' == 'Application' And '$(RegisterAddIn)' == 'true'">
+    <SetOffice2007AddInRegistration
+        Url="$(AbsolutePathToTheDeploymentManifest)"
+        AddInName="$(TargetName)"
+        OfficeApplication="$(OfficeApplication)"
+        FriendlyName="$(FriendlyName)"
+        Description="$(OfficeApplicationDescription)"
+        LoadBehavior="$(LoadBehavior)" />
+  </Target>
+  <Target Name="RequireVstoOfficeTargets" BeforeTargets="PrepareForBuild" Condition="!Exists('$(VstoOfficeTargets)')">
+    <Error Text="Word VSTO targets not found at $(VstoOfficeTargets). Use Visual Studio 2022 MSBuild with Office/SharePoint development and the .NET Framework 4.8 targeting pack." />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{BAA0C2D2-18E2-41B9-852F-F413020CAA33}">
+        <ProjectProperties HostName="Word" HostPackage="{29A7B9D7-A7F1-4328-8EF0-6B2D1A56B2C1}" OfficeVersion="15.0" VstxVersion="4.0" ApplicationType="Word" Language="cs" TemplatesPath="" DebugInfoExeName="#Software\Microsoft\Office\16.0\Word\InstallRoot\Path#WINWORD.EXE" DebugInfoCommandLine="/x" AddItemTemplatesGuid="{51063C3A-E220-4D12-8922-BDA915ACD783}" />
+        <Host Name="Word" GeneratedCodeNamespace="VietSpell.Probe" IconIndex="0">
+          <HostItem Name="ThisAddIn" Code="ThisAddIn.cs" CanonicalName="AddIn" CanActivate="false" IconIndex="1" Blueprint="ThisAddIn.Designer.xml" GeneratedCode="ThisAddIn.Designer.cs" />
+        </Host>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
